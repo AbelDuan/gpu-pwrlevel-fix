@@ -1,0 +1,32 @@
+name: release
+
+# 改 module.prop 里的 version 并推到 main 即触发发布，无需手动打 tag。
+on:
+  push:
+    branches: [main]
+    paths: [module.prop]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: ver
+        run: echo "v=$(grep -m1 '^version=' module.prop | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Build module zip
+        run: |
+          chmod 755 service.sh
+          zip -r "gpu-pwrlevel-fix-v${{ steps.ver.outputs.v }}.zip" module.prop service.sh
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: v${{ steps.ver.outputs.v }}
+          generate_release_notes: true
+          files: gpu-pwrlevel-fix-v${{ steps.ver.outputs.v }}.zip
