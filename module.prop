@@ -1,0 +1,6 @@
+id=gpu_pwrlevel_fix
+name=Adreno GPU Lowest PowerLevel
+version=2.2
+versionCode=3
+author=myttkp (slimmed)
+description=开机一次性把 GPU 静止档位设为最低档，无常驻、无日志、无通知。
